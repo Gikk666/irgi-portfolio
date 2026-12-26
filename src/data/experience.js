@@ -34,6 +34,12 @@ export const branches = [
     emptyText: 'Belum ada isi. Workshop, lomba, dan riset akan bercabang di sini.',
     entries: [
       {
+        title: 'Cyber Connect 2026: Seminar Cybersecurity',
+        place: 'ERC Universitas Riau dan CSIRT Politeknik Caltex Riau',
+        period: 'Mei 2026',
+        text: 'Peserta seminar “Human VS Machine”.',
+      },
+      {
         title: 'Applied Microsoft Office',
         place: 'Trust Training Partners dan Universitas Islam Riau',
         period: 'Jan 2026',
