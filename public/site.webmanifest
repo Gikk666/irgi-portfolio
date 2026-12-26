@@ -1,0 +1,14 @@
+{
+  "name": "Irgi Riandi",
+  "short_name": "Irgi Riandi",
+  "description": "Portofolio Irgi Riandi, mahasiswa Teknik Informatika dan calon developer.",
+  "lang": "id",
+  "start_url": ".",
+  "display": "browser",
+  "background_color": "#060a1b",
+  "theme_color": "#060a1b",
+  "icons": [
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

@@ -1,0 +1,54 @@
+/* Panggung model 3D: cahaya biru dari belakang. */
+.stage {
+  background:
+    radial-gradient(52% 58% at 38% 56%, rgb(45 99 246 / 0.4), transparent 72%),
+    radial-gradient(30% 40% at 62% 40%, rgb(150 118 255 / 0.16), transparent 70%),
+    linear-gradient(#03050f, #081034 58%, #060a1b);
+}
+
+/* Bagian bawah panggung melebur ke section berikutnya. */
+.stage::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 11rem;
+  background: linear-gradient(transparent, var(--color-midnight));
+  pointer-events: none;
+}
+
+/* Geser ke samping memutar model, geser ke atas/bawah tetap men-scroll halaman. */
+.stage-canvas canvas {
+  touch-action: pan-y !important;
+  cursor: grab;
+}
+
+.stage-canvas canvas:active {
+  cursor: grabbing;
+}
+
+.stage-canvas:focus-visible {
+  outline-offset: -4px;
+}
+
+.stage-tool {
+  display: inline-flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  padding-inline: 1rem;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  box-shadow: inset 0 0 0 1px rgb(127 178 255 / 0.16);
+  transition: background-color 0.2s;
+}
+
+.stage-tool:hover {
+  background: rgb(127 178 255 / 0.22);
+}
+
+.stage-tool[aria-pressed='true']:hover {
+  background: #3f74ff;
+}

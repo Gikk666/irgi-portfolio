@@ -1,0 +1,110 @@
+/* ---------- Garis waktu bergaya Git ---------- */
+.git-graph {
+  --trunk: 11px; /* posisi garis utama dari kiri */
+  --fork: clamp(2.75rem, 7vw, 6.5rem); /* posisi garis cabang */
+  position: relative;
+  margin-bottom: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Garis utama, dari titik pendidikan sampai akhir */
+.git-graph::before {
+  content: '';
+  position: absolute;
+  top: 1.1rem;
+  bottom: -1rem;
+  left: calc(var(--trunk) - 1.5px);
+  width: 3px;
+  background: linear-gradient(var(--color-volt) 65%, transparent);
+}
+
+.trunk,
+.branch {
+  position: relative;
+}
+
+.trunk {
+  padding-left: clamp(2.75rem, 5vw, 4rem);
+  padding-bottom: 3.25rem;
+}
+
+/* Titik utama */
+.trunk::before {
+  content: '';
+  position: absolute;
+  top: 0.35rem;
+  left: 0;
+  width: 23px;
+  height: 23px;
+  border-radius: 4px;
+  background: var(--color-ice);
+  box-shadow:
+    0 0 0 6px var(--color-midnight),
+    0 0 34px 8px rgb(61 125 255 / 0.55);
+}
+
+.branch {
+  padding-left: calc(var(--fork) + 2.25rem);
+  padding-block: 1.6rem;
+}
+
+/* Belokan dari garis utama ke cabang */
+.branch::before {
+  content: '';
+  position: absolute;
+  top: -0.6rem;
+  left: calc(var(--trunk) - 1.5px);
+  width: calc(var(--fork) - var(--trunk));
+  height: 3rem;
+  border: solid var(--color-volt);
+  border-width: 0 0 3px 3px;
+  border-bottom-left-radius: 1.6rem;
+}
+
+/* Titik cabang */
+.branch::after {
+  content: '';
+  position: absolute;
+  top: calc(2.4rem - 10px);
+  left: calc(var(--fork) - 4px);
+  width: 17px;
+  height: 17px;
+  border-radius: 3px;
+  background: var(--color-volt);
+}
+
+.branch[data-empty='true']::before {
+  border-color: #3b4c92;
+  border-style: dashed;
+}
+
+.branch[data-empty='true']::after {
+  background: var(--color-midnight);
+  border: 2.5px dashed #5468b8;
+}
+
+.branch-entry {
+  position: relative;
+}
+
+.branch-entry::before {
+  content: '';
+  position: absolute;
+  top: 0.65rem;
+  left: calc(-2.25rem + 0.5px);
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  background: var(--color-sky);
+}
+
+@media (max-width: 639px) {
+  .branch {
+    padding-left: calc(var(--fork) + 1.75rem);
+  }
+
+  .branch-entry::before {
+    left: calc(-1.75rem + 0.5px);
+  }
+}

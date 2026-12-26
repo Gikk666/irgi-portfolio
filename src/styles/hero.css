@@ -1,0 +1,123 @@
+/* Nama besar dan titik balok pada huruf "i" */
+.wordmark {
+  display: block;
+  font-weight: 650;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.wordmark-word {
+  display: inline-block;
+  padding-bottom: 0.14em; /* ruang untuk ekor huruf g */
+  /* Hanya sisi bawah yang memotong, supaya balok bisa jatuh dari atas. */
+  clip-path: inset(-12em -2em 0 -2em);
+}
+
+.wordmark-word + .wordmark-word {
+  margin-left: 0.24em;
+}
+
+/* Di HP, nama disusun dua baris supaya tetap besar. */
+@media (max-width: 639px) {
+  .wordmark {
+    font-size: min(21.5vw, 13svh);
+    line-height: 0.92;
+  }
+
+  .wordmark-word {
+    display: block;
+    width: max-content;
+  }
+
+  .wordmark-word + .wordmark-word {
+    margin-left: 0;
+    margin-top: -0.08em;
+  }
+
+  .wordmark-letter {
+    line-height: 1;
+  }
+}
+
+.wordmark-letter {
+  position: relative;
+  display: inline-block;
+}
+
+.wordmark-letter::before {
+  content: attr(data-char);
+}
+
+/* Ukuran dan posisi diambil dari titik "i" asli pada font Hubot Sans. */
+.wordmark-dot {
+  position: absolute;
+  left: 0.053em;
+  bottom: 0.7245em;
+  width: 0.1665em;
+  height: 0.129em;
+  background: linear-gradient(100deg, var(--color-ice), #5b97ff);
+}
+
+/* Cahaya latar yang bergerak pelan */
+.hero-aura {
+  position: absolute;
+  inset: -20% -10% 10%;
+  z-index: -2;
+  background:
+    radial-gradient(38% 46% at 66% 38%, rgb(45 99 246 / 0.34), transparent 70%),
+    radial-gradient(26% 34% at 88% 20%, rgb(150 118 255 / 0.2), transparent 70%);
+  animation: var(--animate-aurora);
+}
+
+.hero-field {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: 56%;
+  width: 128%;
+  height: 50svh;
+  transform: translateX(-50%);
+  /* Meredup ke bawah supaya nama di atasnya tetap mudah dibaca. */
+  mask-image: linear-gradient(to bottom, #000 56%, rgb(0 0 0 / 0.42) 74%, transparent 97%);
+}
+
+@media (min-width: 768px) {
+  .hero-field {
+    top: -2.5svh;
+    left: auto;
+    right: -8%;
+    width: 80%;
+    height: 84svh;
+    transform: none;
+  }
+}
+
+.scroll-hint {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid rgb(127 178 255 / 0.28);
+  border-radius: 6px;
+  color: var(--color-ice);
+}
+
+.scroll-hint svg {
+  animation: nudge 1.8s var(--ease-settle) infinite;
+}
+
+@keyframes nudge {
+  0% {
+    transform: translateY(-120%);
+    opacity: 0;
+  }
+  35%,
+  65% {
+    transform: none;
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(120%);
+    opacity: 0;
+  }
+}

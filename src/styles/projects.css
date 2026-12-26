@@ -1,0 +1,243 @@
+/* ---------- Kartu proyek ---------- */
+.project-card {
+  transition:
+    transform 0.5s var(--ease-settle),
+    box-shadow 0.5s var(--ease-settle);
+}
+
+/* Garis tepi di atas gambar, supaya kartu terbaca sebagai satu benda. */
+.project-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgb(127 178 255 / 0.14);
+  border-radius: inherit;
+  pointer-events: none;
+  transition: border-color 0.4s;
+}
+
+.project-media {
+  background: linear-gradient(160deg, #0c1640, #050918 75%);
+}
+
+.project-media > * {
+  transition: transform 0.9s var(--ease-settle);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .project-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 0 0 #0a1130;
+  }
+
+  .project-card:hover::after {
+    border-color: rgb(127 178 255 / 0.38);
+  }
+
+  .project-card:hover .project-media > * {
+    transform: scale(1.035);
+  }
+}
+
+/* ---------- Jendela detail ---------- */
+.project-dialog {
+  width: min(62rem, calc(100vw - 1.5rem));
+  max-width: none;
+  max-height: calc(100dvh - 1.5rem);
+  margin: auto;
+  padding: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid rgb(127 178 255 / 0.2);
+  border-radius: 18px;
+  background: var(--color-hull);
+  color: var(--color-paper);
+}
+
+.project-dialog::backdrop {
+  background: rgb(3 5 15 / 0.78);
+  backdrop-filter: blur(10px);
+}
+
+/* ---------- Ilustrasi: sistem rekomendasi ---------- */
+.preview-recommender rect {
+  fill: #2a3a7d;
+  transition:
+    fill 0.3s,
+    transform 0.45s var(--ease-settle);
+}
+
+.preview-recommender rect[data-near='true'] {
+  fill: var(--color-ice);
+  transform: scale(1.5);
+}
+
+.preview-recommender > rect {
+  fill: white;
+  transition: none;
+}
+
+/* ---------- Ilustrasi: hash table ---------- */
+.hash-path {
+  fill: none;
+  stroke: rgb(127 178 255 / 0.17);
+  stroke-width: 1.5;
+  transition: stroke 0.3s;
+}
+
+.hash-path[data-active='true'] {
+  stroke: var(--color-sky);
+  stroke-width: 2;
+}
+
+.hash-record rect,
+.hash-bucket {
+  fill: #121c45;
+  transition: fill 0.3s;
+}
+
+.hash-record text {
+  fill: var(--color-fog);
+  font-size: 14px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  transition: fill 0.3s;
+}
+
+.hash-record[data-active='true'] rect {
+  fill: var(--color-volt);
+}
+
+.hash-record[data-active='true'] text {
+  fill: white;
+}
+
+.hash-index {
+  fill: var(--color-sky);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.hash-node {
+  fill: rgb(127 178 255 / 0.08);
+  stroke: rgb(127 178 255 / 0.22);
+  stroke-dasharray: 3 3;
+  transition: fill 0.35s;
+}
+
+.hash-node[data-filled='true'] {
+  fill: var(--color-volt);
+  stroke: none;
+}
+
+.hash-node[data-filled='true'][data-collision='true'] {
+  fill: #8f73ff;
+}
+
+/* ---------- Ilustrasi: lorong horor ---------- */
+.preview-horror {
+  cursor: none;
+}
+
+.hall-ceiling {
+  fill: #2c3b78;
+}
+
+.hall-floor {
+  fill: #7389c9;
+}
+
+.hall-left {
+  fill: #5a70b8;
+}
+
+.hall-right {
+  fill: #4a5fa6;
+}
+
+.hall-end {
+  fill: #3a4c8f;
+}
+
+.hall-seam {
+  stroke: #3f528f;
+  stroke-width: 1;
+}
+
+.hall-door {
+  fill: #27356d;
+}
+
+.hall-window {
+  fill: #a9c4f2;
+}
+
+.hall-lamp {
+  fill: #dcecff;
+}
+
+.hall-doorway {
+  fill: #02040c;
+}
+
+.hall-chair path {
+  fill: none;
+  stroke: #0a1130;
+  stroke-width: 3.4;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.hall-chair path:first-child {
+  fill: #17224f;
+}
+
+/* ---------- Ilustrasi: toko ---------- */
+.store-item {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+  border-radius: 8px;
+  background: #101a41;
+  color: #5f74b8;
+  transition:
+    background-color 0.35s,
+    color 0.35s,
+    transform 0.45s var(--ease-settle),
+    box-shadow 0.45s var(--ease-settle);
+}
+
+.store-item svg {
+  width: clamp(1.6rem, 3vw, 2.6rem);
+  height: auto;
+  margin-bottom: 0.6rem;
+}
+
+.store-score {
+  position: absolute;
+  inset: auto 14% 12%;
+  height: 4px;
+  background: rgb(127 178 255 / 0.14);
+}
+
+.store-score span {
+  display: block;
+  height: 100%;
+  transform-origin: left;
+  background: currentColor;
+  transition: transform 0.5s var(--ease-settle);
+}
+
+.store-item[data-state='selected'] {
+  background: var(--color-volt);
+  color: white;
+  transform: translateY(-5px);
+  box-shadow: 0 7px 0 0 #1a3fb0;
+}
+
+.store-item[data-state='match'] {
+  background: #1c2b68;
+  color: var(--color-ice);
+}

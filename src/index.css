@@ -1,0 +1,132 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/hubot-sans/wdth.css';
+
+/* ------------------------------------------------------------------ */
+/* Token desain. Ubah warna, font, dan ukuran teks dari sini.          */
+/* Semua nama otomatis menjadi class Tailwind, misalnya bg-midnight.   */
+/* ------------------------------------------------------------------ */
+@theme {
+  --font-sans: 'Hubot Sans Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --color-abyss: #03050f; /* latar paling gelap */
+  --color-midnight: #060a1b; /* latar utama */
+  --color-hull: #0d1533; /* permukaan kartu */
+  --color-seam: #26336a; /* garis tepi */
+  --color-volt: #2d63f6; /* aksen utama: electric blue */
+  --color-sky: #7fb2ff; /* biru muda untuk teks aksen */
+  --color-ice: #b0ecff; /* cahaya paling terang */
+  --color-lilac: #b9a7ff; /* aksen kedua: soft purple */
+  --color-paper: #f1f4ff; /* teks utama */
+  --color-fog: #9ba7cb; /* teks pendukung */
+
+  --text-name: clamp(4.4rem, min(15.6vw, 20svh), 13.5rem);
+  --text-title: clamp(2.25rem, 5.2vw, 4.5rem);
+  --text-lead: clamp(1.3rem, 2.1vw, 1.85rem);
+
+  --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --animate-caret: caret 1.1s steps(1) infinite;
+  --animate-aurora: aurora 22s ease-in-out infinite alternate;
+
+  @keyframes caret {
+    50% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes aurora {
+    from {
+      transform: translate3d(-6%, 0, 0) scale(1);
+    }
+    to {
+      transform: translate3d(6%, -4%, 0) scale(1.12);
+    }
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background: var(--color-midnight);
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* Halaman di belakang tidak ikut ter-scroll saat dialog atau menu terbuka. */
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+
+  body {
+    margin: 0;
+    background: var(--color-midnight);
+    color: var(--color-paper);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-stretch: 125%;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a,
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  ::selection {
+    background: var(--color-volt);
+    color: white;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ice);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Lebar isi halaman yang konsisten di semua section. */
+@utility shell {
+  width: 100%;
+  max-width: 84rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+}
+
+/* Permukaan kaca: dipakai hemat, hanya untuk elemen yang mengambang. */
+@utility glass {
+  background: rgb(13 21 51 / 0.55);
+  border: 1px solid rgb(127 178 255 / 0.16);
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+}

@@ -1,0 +1,297 @@
+/* ---------- Tautan lompat untuk pengguna keyboard ---------- */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 90;
+  padding: 0.75rem 1.25rem;
+  border-radius: 8px;
+  background: var(--color-paper);
+  color: var(--color-midnight);
+  font-weight: 600;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+/* ---------- Loader ---------- */
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  background: var(--color-midnight);
+  animation: loader-out 0.55s 0.8s var(--ease-settle) forwards;
+}
+
+/* Kunjungan berikutnya dalam satu sesi: langsung ke halaman. */
+.skip-loader .loader {
+  display: none;
+}
+
+.monogram-cell {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cell-in 0.4s var(--ease-settle) backwards;
+}
+
+@keyframes cell-in {
+  from {
+    transform: scale(0);
+    opacity: 0;
+  }
+}
+
+@keyframes loader-out {
+  to {
+    transform: translateY(-100%);
+    visibility: hidden;
+  }
+}
+
+/* ---------- Menu HP ---------- */
+.menu-dialog {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  border: 0;
+  background: rgb(6 10 27 / 0.94);
+  color: var(--color-paper);
+  backdrop-filter: blur(20px);
+}
+
+.menu-dialog::backdrop {
+  background: transparent;
+}
+
+.menu-dialog,
+.project-dialog {
+  transition:
+    opacity 0.28s var(--ease-settle),
+    transform 0.4s var(--ease-settle),
+    overlay 0.28s allow-discrete,
+    display 0.28s allow-discrete;
+}
+
+.menu-dialog:not([open]),
+.project-dialog:not([open]) {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+@starting-style {
+  .menu-dialog[open],
+  .project-dialog[open] {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+/* ---------- Kotak (skills) ---------- */
+.tile {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.12;
+  container-type: size;
+  border-radius: 10px;
+  background: #111b43;
+  box-shadow:
+    inset 0 0 0 1px rgb(127 178 255 / 0.09),
+    0 6px 0 0 #0a1030;
+  transition:
+    transform 0.35s var(--ease-settle),
+    box-shadow 0.35s var(--ease-settle),
+    background-color 0.25s,
+    opacity 0.3s;
+}
+
+@media (min-width: 640px) {
+  .tile {
+    aspect-ratio: 1.22;
+  }
+}
+
+@media (min-width: 1024px) {
+  .tile {
+    aspect-ratio: 1.46;
+  }
+}
+
+/* cqw = persen dari lebar kotaknya, jadi teks selalu muat. */
+.tile-title {
+  font-size: clamp(0.95rem, 11.5cqw, 1.5rem);
+  line-height: 1.2;
+  font-weight: 600;
+  font-stretch: 125%;
+}
+
+.tile-label {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--color-seam);
+  color: var(--color-paper);
+}
+
+.tile-label:hover {
+  background: rgb(45 99 246 / 0.14);
+}
+
+.tile-raised,
+.skill-tile:focus-visible {
+  transform: translateY(-8px);
+  background: var(--color-volt);
+  box-shadow:
+    inset 0 0 0 1px rgb(176 236 255 / 0.28),
+    0 14px 0 0 #1a3fb0;
+}
+
+@media (hover: hover) {
+  .skill-tile:hover {
+    transform: translateY(-8px);
+    background: var(--color-volt);
+    box-shadow:
+      inset 0 0 0 1px rgb(176 236 255 / 0.28),
+      0 14px 0 0 #1a3fb0;
+  }
+}
+
+.tile:active {
+  transform: translateY(2px);
+  transition-duration: 0.08s;
+}
+
+.skill-token,
+.skill-name,
+.skill-text {
+  position: absolute;
+  left: 1.25rem;
+  right: 1.25rem;
+  transition:
+    opacity 0.25s,
+    transform 0.4s var(--ease-settle);
+}
+
+.skill-token {
+  top: 1.1rem;
+  font-size: clamp(1.4rem, 15cqw, 2.9rem);
+  line-height: 1.1;
+  font-weight: 600;
+  font-stretch: 125%;
+  letter-spacing: -0.02em;
+  color: var(--color-sky);
+}
+
+/* Nama ada di bawah kotak, lalu naik ke atas saat kotaknya terbuka. */
+.skill-name {
+  top: 1.1rem;
+  font-weight: 600;
+  line-height: 1.2;
+  transform: translateY(calc(100cqh - 2.2rem - 100%));
+}
+
+.skill-text {
+  bottom: 1.1rem;
+  font-size: clamp(0.85rem, 1.15vw, 1rem);
+  line-height: 1.4;
+  color: white;
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+@media (max-width: 639px) {
+  .skill-token,
+  .skill-name,
+  .skill-text {
+    left: 1rem;
+    right: 0.75rem;
+  }
+}
+
+/* Saat terbuka: nama naik ke atas dan penjelasannya muncul. */
+.skill-tile[aria-expanded='true'] .skill-token,
+.skill-tile:focus-visible .skill-token {
+  opacity: 0;
+  transform: translateY(-10px);
+}
+
+.skill-tile[aria-expanded='true'] .skill-name,
+.skill-tile:focus-visible .skill-name {
+  transform: none;
+}
+
+.skill-tile[aria-expanded='true'] .skill-text,
+.skill-tile:focus-visible .skill-text {
+  opacity: 1;
+  transform: none;
+}
+
+@media (hover: hover) {
+  .skill-tile:hover .skill-token {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  .skill-tile:hover .skill-name {
+    transform: none;
+  }
+
+  .skill-tile:hover .skill-text {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- Form kontak ---------- */
+.field {
+  display: block;
+  width: 100%;
+  min-height: 3.25rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid rgb(127 178 255 / 0.24);
+  border-radius: 8px;
+  background: rgb(3 5 15 / 0.55);
+  color: var(--color-paper);
+  font: inherit;
+  transition:
+    border-color 0.2s,
+    background-color 0.2s;
+}
+
+textarea.field {
+  min-height: 9rem;
+  resize: vertical;
+}
+
+.field:hover {
+  border-color: rgb(127 178 255 / 0.45);
+}
+
+.field:focus {
+  outline: 2px solid var(--color-sky);
+  outline-offset: 1px;
+  border-color: transparent;
+  background: rgb(3 5 15 / 0.8);
+}
+
+.field[aria-invalid='true'] {
+  border-color: #ff8b9d;
+}
+
+/* Cahaya di ujung halaman, bergerak pelan di belakang form kaca. */
+.contact-horizon {
+  position: absolute;
+  inset: 20% -15% -45%;
+  z-index: -1;
+  background:
+    radial-gradient(46% 52% at 68% 62%, rgb(45 99 246 / 0.62), transparent 72%),
+    radial-gradient(34% 44% at 30% 78%, rgb(150 118 255 / 0.42), transparent 72%);
+  animation: var(--animate-aurora);
+}
