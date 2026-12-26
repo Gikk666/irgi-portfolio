@@ -37,7 +37,7 @@ function ContactRow({ contact }) {
     return (
       <button
         type="button"
-        onClick={() => notify(`${label} belum ditambahkan. Untuk sekarang, silakan pakai form.`)}
+        onClick={() => notify(`${label} belum ditambahkan. Untuk sekarang, saya bisa ditemukan di GitHub.`)}
         className={className}
       >
         {content}
