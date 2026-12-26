@@ -15,6 +15,16 @@
  */
 export const certificates = [
   {
+    id: 'cyber-connect-2026',
+    title: 'Cyber Connect 2026: Seminar Cybersecurity',
+    issuer: 'ERC Universitas Riau dan CSIRT Politeknik Caltex Riau',
+    date: 'Mei 2026',
+    number: '217/02/SRTF/Panpel-SeminarCSIRT/ERC-UNRI/KE/V/2026',
+    text: 'Peserta seminar berjudul “Human VS Machine”.',
+    image: '/certificates/cyber-connect-2026.webp',
+    preview: '/certificates/cyber-connect-2026-900.webp',
+  },
+  {
     id: 'applied-microsoft-office',
     title: 'Applied Microsoft Office',
     issuer: 'Trust Training Partners',
