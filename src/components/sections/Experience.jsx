@@ -2,13 +2,17 @@ import { branches, education, showEmptyBranches } from '../../data/experience'
 import Reveal, { SectionHeading } from '../ui/Reveal'
 
 /** Satu titik di garis waktu. */
-function Entry({ title, place, period, text }) {
+function Entry({ title, place, period, text, compact = false }) {
   return (
     <div className="grid gap-x-8 gap-y-1 md:grid-cols-[1fr_auto]">
-      <h3 className="text-[clamp(1.35rem,2.2vw,1.9rem)] leading-tight font-semibold tracking-[-0.015em]">
+      <h3
+        className={`leading-tight font-semibold tracking-[-0.015em] ${
+          compact ? 'text-xl' : 'text-[clamp(1.35rem,2.2vw,1.9rem)]'
+        }`}
+      >
         {title}
       </h3>
-      <p className="text-sky tabular-nums md:pt-1.5 md:text-right">{period}</p>
+      <p className={`text-sky tabular-nums md:text-right ${compact ? '' : 'md:pt-1.5'}`}>{period}</p>
       <p className="text-paper/90">{place}</p>
       {text && <p className="max-w-[60ch] text-fog md:col-span-2">{text}</p>}
     </div>
@@ -28,7 +32,7 @@ function Branch({ branch }) {
         <ul className="mt-5 space-y-8">
           {branch.entries.map((entry) => (
             <li key={`${entry.title}-${entry.period}`} className="branch-entry">
-              <Entry {...entry} />
+              <Entry {...entry} compact />
             </li>
           ))}
         </ul>

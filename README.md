@@ -41,6 +41,7 @@ irgi-portfolio/
 ├── .github/workflows/        Hosting otomatis ke GitHub Pages
 ├── blender/                  File .blend robot contoh (buka dengan Blender 5.2+)
 ├── public/                   File yang dipakai apa adanya
+│   ├── certificates/         Gambar sertifikat
 │   ├── cv/                   CV dalam bentuk PDF
 │   ├── images/               Foto profil
 │   ├── projects/             Screenshot proyek
@@ -53,6 +54,7 @@ irgi-portfolio/
 │   │   ├── projects.js       Proyek
 │   │   ├── models.js         Keterangan model 3D
 │   │   ├── experience.js     Pendidikan dan pengalaman
+│   │   ├── certificates.js   Sertifikat
 │   │   ├── highlights.js     Karakter pribadi
 │   │   └── navigation.js     Menu navbar
 │   ├── assets/models/        ★ Taruh file .glb dari Blender di sini
@@ -124,6 +126,11 @@ Menambah proyek: salin satu blok `{ ... },` lalu ubah isinya. Urutannya sama den
 ### Pengalaman, organisasi, kepanitiaan
 
 Di `src/data/experience.js`, isi `entries` pada cabang yang sesuai. Contohnya sudah ada di komentar paling atas file itu. Cabang kosong bisa disembunyikan dengan `showEmptyBranches = false`.
+
+### Sertifikat
+
+1. Ubah sertifikat menjadi gambar `.webp`, `.jpg`, atau `.png`, lalu simpan di `public/certificates/`.
+2. Di `src/data/certificates.js`, salin satu blok `{ ... },` dan ubah isinya.
 
 ### Warna dan font
 

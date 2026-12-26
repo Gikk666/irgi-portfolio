@@ -1,6 +1,6 @@
-import { useEffect, useRef } from 'react'
-import { Code, ExternalLink, X } from 'lucide-react'
+import { Code, ExternalLink } from 'lucide-react'
 import Button from '../ui/Button'
+import Modal from '../ui/Modal'
 import ProjectMedia from './ProjectMedia'
 import TechStack from './TechStack'
 
@@ -16,41 +16,17 @@ function ProjectLink({ href, icon, label, emptyText }) {
   return <p className="text-fog">{emptyText}</p>
 }
 
-/**
- * Jendela detail proyek. Memakai elemen <dialog> bawaan browser:
- * fokus terkunci di dalam, Esc menutup, dan halaman di belakang tidak aktif.
- */
+/** Jendela detail proyek. */
 export default function ProjectDialog({ project, onClose }) {
-  const dialogRef = useRef(null)
-
-  useEffect(() => {
-    if (project) dialogRef.current?.showModal()
-  }, [project])
-
-  const close = () => dialogRef.current?.close()
-  const closeOnBackdrop = (event) => {
-    if (event.target === dialogRef.current) close()
-  }
-
   return (
-    <dialog
-      ref={dialogRef}
+    <Modal
+      open={Boolean(project)}
       onClose={onClose}
-      onClick={closeOnBackdrop}
-      aria-labelledby="project-dialog-title"
-      className="project-dialog"
+      titleId="project-dialog-title"
+      closeLabel="Tutup detail proyek"
     >
       {project && (
-        <div className="relative">
-          <button
-            type="button"
-            onClick={close}
-            aria-label="Tutup detail proyek"
-            className="glass absolute top-4 right-4 z-10 grid size-11 place-items-center rounded-lg text-paper transition-colors hover:bg-volt"
-          >
-            <X aria-hidden="true" className="size-5" />
-          </button>
-
+        <>
           <div className="project-media h-[clamp(13rem,40vw,24rem)] overflow-hidden">
             <ProjectMedia project={project} />
           </div>
@@ -100,8 +76,8 @@ export default function ProjectDialog({ project, onClose }) {
               </div>
             </div>
           </div>
-        </div>
+        </>
       )}
-    </dialog>
+    </Modal>
   )
 }

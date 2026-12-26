@@ -74,7 +74,7 @@
 }
 
 .menu-dialog,
-.project-dialog {
+.modal {
   transition:
     opacity 0.28s var(--ease-settle),
     transform 0.4s var(--ease-settle),
@@ -83,14 +83,14 @@
 }
 
 .menu-dialog:not([open]),
-.project-dialog:not([open]) {
+.modal:not([open]) {
   opacity: 0;
   transform: translateY(14px);
 }
 
 @starting-style {
   .menu-dialog[open],
-  .project-dialog[open] {
+  .modal[open] {
     opacity: 0;
     transform: translateY(14px);
   }
@@ -294,4 +294,80 @@ textarea.field {
     radial-gradient(46% 52% at 68% 62%, rgb(45 99 246 / 0.62), transparent 72%),
     radial-gradient(34% 44% at 30% 78%, rgb(150 118 255 / 0.42), transparent 72%);
   animation: var(--animate-aurora);
+}
+
+/* ---------- Jendela (detail proyek dan sertifikat) ---------- */
+.modal {
+  width: min(62rem, calc(100vw - 1.5rem));
+  max-width: none;
+  max-height: calc(100dvh - 1.5rem);
+  margin: auto;
+  padding: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid rgb(127 178 255 / 0.2);
+  border-radius: 18px;
+  background: var(--color-hull);
+  color: var(--color-paper);
+}
+
+.modal::backdrop {
+  background: rgb(3 5 15 / 0.78);
+  backdrop-filter: blur(10px);
+}
+
+.modal-wide {
+  width: min(78rem, calc(100vw - 1.5rem));
+}
+
+.modal-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 8px;
+  background: rgb(6 10 27 / 0.82);
+  color: var(--color-paper);
+  transition: background-color 0.2s;
+}
+
+.modal-close:hover {
+  background: var(--color-volt);
+}
+
+/* ---------- Kartu sertifikat ---------- */
+.certificate-card {
+  border-radius: 14px;
+  background: #111b43;
+  box-shadow:
+    inset 0 0 0 1px rgb(127 178 255 / 0.12),
+    0 8px 0 0 #0a1030;
+  transition:
+    transform 0.45s var(--ease-settle),
+    box-shadow 0.45s var(--ease-settle),
+    background-color 0.3s;
+}
+
+/* Kertas putih diredupkan sedikit supaya tidak menyilaukan di latar gelap. */
+.certificate-card img {
+  filter: brightness(0.88);
+  transition: filter 0.4s;
+}
+
+.certificate-card:hover,
+.certificate-card:focus-visible {
+  transform: translateY(-6px);
+  background: #17245a;
+  box-shadow:
+    inset 0 0 0 1px rgb(127 178 255 / 0.4),
+    0 14px 0 0 #1a3fb0;
+}
+
+.certificate-card:hover img,
+.certificate-card:focus-visible img {
+  filter: none;
 }

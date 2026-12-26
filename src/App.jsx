@@ -4,6 +4,7 @@ import Footer from './components/layout/Footer'
 import Loader from './components/layout/Loader'
 import Navbar from './components/layout/Navbar'
 import About from './components/sections/About'
+import Certificates from './components/sections/Certificates'
 import Contact from './components/sections/Contact'
 import Experience from './components/sections/Experience'
 import Hero from './components/sections/Hero'
@@ -31,6 +32,7 @@ export default function App() {
           <Projects />
           {models.length > 0 && <Models />}
           <Experience />
+          <Certificates />
           <Highlights />
           <Contact />
         </main>

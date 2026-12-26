@@ -29,6 +29,25 @@ export const education = {
 
 export const branches = [
   {
+    id: 'akademik',
+    label: 'Aktivitas akademik',
+    emptyText: 'Belum ada isi. Workshop, lomba, dan riset akan bercabang di sini.',
+    entries: [
+      {
+        title: 'Applied Microsoft Office',
+        place: 'Trust Training Partners dan Universitas Islam Riau',
+        period: 'Jan 2026',
+        text: 'Program pelatihan dan sertifikasi.',
+      },
+      {
+        title: 'Techno Fest UIR Vol. 1: Pameran IT',
+        place: 'Himpunan Mahasiswa Teknik Informatika UIR',
+        period: 'Sep–Okt 2025',
+        text: 'Peserta.',
+      },
+    ],
+  },
+  {
     id: 'organisasi',
     label: 'Organisasi',
     emptyText: 'Belum ada isi. Peran di organisasi mahasiswa akan bercabang di sini.',
@@ -38,12 +57,6 @@ export const branches = [
     id: 'kepanitiaan',
     label: 'Kepanitiaan',
     emptyText: 'Belum ada isi. Kepanitiaan acara akan bercabang di sini.',
-    entries: [],
-  },
-  {
-    id: 'akademik',
-    label: 'Aktivitas akademik',
-    emptyText: 'Belum ada isi. Workshop, lomba, dan riset akan bercabang di sini.',
     entries: [],
   },
 ]

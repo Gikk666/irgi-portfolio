@@ -39,26 +39,6 @@
   }
 }
 
-/* ---------- Jendela detail ---------- */
-.project-dialog {
-  width: min(62rem, calc(100vw - 1.5rem));
-  max-width: none;
-  max-height: calc(100dvh - 1.5rem);
-  margin: auto;
-  padding: 0;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  border: 1px solid rgb(127 178 255 / 0.2);
-  border-radius: 18px;
-  background: var(--color-hull);
-  color: var(--color-paper);
-}
-
-.project-dialog::backdrop {
-  background: rgb(3 5 15 / 0.78);
-  backdrop-filter: blur(10px);
-}
-
 /* ---------- Ilustrasi: sistem rekomendasi ---------- */
 .preview-recommender rect {
   fill: #2a3a7d;
