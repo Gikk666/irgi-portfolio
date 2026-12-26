@@ -14,7 +14,6 @@ function CertificateCard({ certificate, onOpen }) {
       type="button"
       onClick={() => onOpen(certificate)}
       aria-haspopup="dialog"
-      aria-label={`Lihat sertifikat ${title}`}
       className="certificate-card group flex h-full w-full flex-col p-3 text-left sm:p-4"
     >
       <span className="relative block w-full overflow-hidden rounded-md bg-white">
@@ -35,6 +34,7 @@ function CertificateCard({ certificate, onOpen }) {
         </span>
       </span>
       <span className="mt-5 block px-2 text-[clamp(1.2rem,1.7vw,1.5rem)] leading-tight font-semibold font-stretch-expanded tracking-[-0.015em]">
+        <span className="sr-only">Lihat sertifikat </span>
         {title}
       </span>
       <span className="mt-2 block px-2 text-fog">{issuer}</span>
@@ -55,7 +55,12 @@ function CertificateDialog({ certificate, onClose }) {
       {certificate && (
         <>
           {/* Di HP gambarnya bisa digeser ke samping supaya tulisannya tetap terbaca. */}
-          <div className="overflow-x-auto overscroll-x-contain bg-white">
+          <div
+            role="region"
+            aria-label="Gambar sertifikat"
+            tabIndex={0}
+            className="overflow-x-auto overscroll-x-contain bg-white"
+          >
             <img
               src={asset(certificate.image)}
               alt={`Sertifikat ${certificate.title} atas nama Irgi Riandi, diterbitkan oleh ${certificate.issuer}`}
