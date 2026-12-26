@@ -14,7 +14,7 @@ const RESULTS = {
   'mail-app': { tone: 'good', text: 'Aplikasi emailmu akan terbuka dengan pesan yang siap dikirim.' },
   unset: {
     tone: 'info',
-    text: 'Form ini belum terhubung ke kotak masuk, jadi pesannya belum terkirim. Pemilik website perlu mengisi formEndpoint atau email di src/data/profile.js.',
+    text: 'Form ini belum aktif, jadi pesanmu belum terkirim. Untuk sekarang, saya bisa ditemukan di GitHub.',
   },
   failed: {
     tone: 'bad',
